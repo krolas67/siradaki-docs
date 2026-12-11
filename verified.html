@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siradaki — E-posta doğrulandı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1 id="t">E-postan doğrulandı ✅</h1>
+<p id="m">Sıradaki uygulamasına dönüp e-posta adresin ve şifrenle giriş yapabilirsin.</p>
+<p class="muted"><a href="privacy.html">Gizlilik Politikası</a> · <a href="terms.html">Kullanım Koşulları</a></p>
+</main>
+<script>
+  // Supabase hata dönerse (ör. bağlantının süresi dolmuşsa) adres # ile hata bilgisi taşır
+  var h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error')) {
+    document.getElementById('t').textContent = 'Bağlantı geçersiz ya da süresi dolmuş';
+    document.getElementById('m').textContent = 'Uygulamada giriş yapmayı dene; e-postan doğrulanmadıysa yeni doğrulama e-postası iste.';
+  }
+</script>
+</body>
+</html>

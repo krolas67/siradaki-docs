@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siradaki — Steam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1 id="t">Steam hesabın bağlandı ✅</h1>
+<p id="m">Bu sekmeyi kapatıp Sıradaki'ye dönebilirsin; hesabın birkaç saniye içinde görünür.</p>
+<p class="muted">Steam şifren Sıradaki'ye hiç gelmez; yalnızca Steam'in onayladığı hesap kimliğin (SteamID) kaydedilir. Steam bu uygulamayla bağlantılı değildir.</p>
+</main>
+<script>
+  var s = new URLSearchParams(location.search).get('s');
+  var msg = {
+    iptal: ['Steam girişi iptal edildi', 'Hesabını bağlamak istersen uygulamadan tekrar dene.'],
+    sure: ['Bağlantının süresi doldu', 'Uygulamaya dönüp "Steam ile giriş yap"a yeniden bas.'],
+    hata: ['Steam hesabı bağlanamadı', 'Bir şeyler ters gitti. Uygulamaya dönüp tekrar dene.']
+  }[s];
+  if (msg) { document.getElementById('t').textContent = msg[0]; document.getElementById('m').textContent = msg[1]; }
+</script>
+</body>
+</html>
